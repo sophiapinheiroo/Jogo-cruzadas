@@ -1,0 +1,114 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<title>Jogo Interativo: As Cruzadas</title>
+<style>
+  body { font-family: 'Georgia', serif; background: #f0e6d2; color: #333; margin: 30px; max-width: 700px; }
+  h1 { color: #6b3e26; text-align: center; }
+  .choice { margin: 15px 0; }
+  a { text-decoration: none; color: #6b3e26; font-weight: bold; }
+  a:hover { text-decoration: underline; }
+  .ending { font-weight: bold; color: #004400; }
+</style>
+</head>
+<body>
+
+<h1>Jogo Interativo: A Jornada dos Cruzados</h1>
+
+<div id="game">
+
+<div id="start" class="scene">
+  <p>Você é um cavaleiro convocado pelo Papa Urbano II para participar da Primeira Cruzada e libertar Jerusalém.</p>
+  <p>Você aceita o chamado e parte em sua jornada?</p>
+  <div class="choice"><a href="#fase1">Sim, vou partir!</a></div>
+  <div class="choice"><a href="#fim1">Não, fico em casa.</a></div>
+</div>
+
+<div id="fase1" class="scene" style="display:none;">
+  <p>Você parte para a cruzada. No caminho, precisa escolher a rota até Jerusalém.</p>
+  <p>Qual rota você escolhe?</p>
+  <div class="choice"><a href="#fase2a">Pelo mar Mediterrâneo via Constantinopla.</a></div>
+  <div class="choice"><a href="#fase2b">Pelo deserto do Saara.</a></div>
+</div>
+
+<div id="fase2a" class="scene" style="display:none;">
+  <p>Você escolheu a rota via Constantinopla, onde encontra aliados cruzados.</p>
+  <p>Quantas cruzadas ocorreram oficialmente?</p>
+  <div class="choice"><a href="#fase3a_correct">8</a></div>
+  <div class="choice"><a href="#fase3a_wrong">6</a></div>
+  <div class="choice"><a href="#fase3a_wrong">5</a></div>
+</div>
+
+<div id="fase2b" class="scene" style="display:none;">
+  <p>Você tentou atravessar o deserto, mas seu exército sofreu com a fome e sede.</p>
+  <div class="choice"><a href="#fim2">Sua jornada termina aqui.</a></div>
+</div>
+
+<div id="fase3a_correct" class="scene" style="display:none;">
+  <p>Resposta correta! Você segue firme rumo a Jerusalém.</p>
+  <p>Qual cruzada foi liderada por Ricardo Coração de Leão?</p>
+  <div class="choice"><a href="#fase4a_correct">Terceira Cruzada</a></div>
+  <div class="choice"><a href="#fase4a_wrong">Segunda Cruzada</a></div>
+  <div class="choice"><a href="#fase4a_wrong">Quarta Cruzada</a></div>
+</div>
+
+<div id="fase3a_wrong" class="scene" style="display:none;">
+  <p>Resposta errada! Você perdeu tempo e seu exército enfraqueceu.</p>
+  <div class="choice"><a href="#fim2">Sua jornada termina aqui.</a></div>
+</div>
+
+<div id="fase4a_correct" class="scene" style="display:none;">
+  <p>Você acertou! Agora, Jerusalém está próxima.</p>
+  <p>Quanto tempo os cruzados mantiveram o controle da cidade após a Primeira Cruzada?</p>
+  <div class="choice"><a href="#fim_vitoria">Cerca de 88 anos</a></div>
+  <div class="choice"><a href="#fim_derrota">50 anos</a></div>
+  <div class="choice"><a href="#fim_derrota">20 anos</a></div>
+</div>
+
+<div id="fase4a_wrong" class="scene" style="display:none;">
+  <p>Resposta errada! Seu exército foi enfraquecido pela confusão.</p>
+  <div class="choice"><a href="#fim_derrota">Sua jornada termina aqui.</a></div>
+</div>
+
+<div id="fim1" class="scene" style="display:none;">
+  <p class="ending">Você recusou o chamado e viveu pacificamente. Mas a história das Cruzadas seguiu sem você.</p>
+  <div class="choice"><a href="#start">Jogar novamente</a></div>
+</div>
+
+<div id="fim2" class="scene" style="display:none;">
+  <p class="ending">Seu exército não resistiu às dificuldades. A cruzada falhou.</p>
+  <div class="choice"><a href="#start">Jogar novamente</a></div>
+</div>
+
+<div id="fim_derrota" class="scene" style="display:none;">
+  <p class="ending">Sua cruzada terminou em derrota. Jerusalém não foi conquistada.</p>
+  <div class="choice"><a href="#start">Jogar novamente</a></div>
+</div>
+
+<div id="fim_vitoria" class="scene" style="display:none;">
+  <p class="ending">Parabéns! Você conquistou Jerusalém e completou sua missão na Primeira Cruzada!</p>
+  <div class="choice"><a href="#start">Jogar novamente</a></div>
+</div>
+
+</div>
+
+<script>
+  // Controle simples de cenas
+  document.querySelectorAll('.choice a').forEach(link => {
+    link.addEventListener('click', e => {
+      e.preventDefault();
+      const targetId = link.getAttribute('href').substring(1);
+      document.querySelectorAll('.scene').forEach(scene => scene.style.display = 'none');
+      const targetScene = document.getElementById(targetId);
+      if(targetScene) targetScene.style.display = 'block';
+    });
+  });
+
+  // Mostrar a cena inicial
+  document.getElementById('start').style.display = 'block';
+</script>
+
+</body>
+</html>
